@@ -55,6 +55,10 @@ void Task::setPriority(Priority Newpriority) {
     priority = Newpriority;
 }
 
+void Task::setDueDate(const string& NewdueDate) {
+    dueDate = NewdueDate;
+}
+
 void Task::MarkAsCompleted() {
     completed = true;
 }

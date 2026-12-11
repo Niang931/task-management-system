@@ -17,6 +17,7 @@ find_package(Qt6 REQUIRED COMPONENTS Widgets)
 add_executable(TaskManager
     src/main.cpp
     src/models/Task.cpp
+    src/services/TaskService.cpp
 )
 
 target_include_directories(TaskManager PRIVATE include)
