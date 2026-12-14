@@ -18,6 +18,7 @@ add_executable(TaskManager
     src/main.cpp
     src/models/Task.cpp
     src/services/TaskService.cpp
+    src/ui/MainWindow.cpp
 )
 
 target_include_directories(TaskManager PRIVATE include)
