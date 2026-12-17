@@ -116,7 +116,7 @@ void MainWindow::addTask() {
         "Add Task",
         "Task title: ",
         QLineEdit::Normal,
-        "",
+        "", 
         &accepted
     );
     if (!accepted || title.trimmed().isEmpty()) {

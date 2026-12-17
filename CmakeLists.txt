@@ -13,18 +13,30 @@ set(CMAKE_AUTOMOC ON)
 # Find Qt 6 Widgets
 find_package(Qt6 REQUIRED COMPONENTS Widgets)
 
+#add library for testing
+add_library(TaskCore STATIC
+    src/models/Task.cpp
+    src/services/TaskService.cpp)
+
 # Application executable
 add_executable(TaskManager
     src/main.cpp
-    src/models/Task.cpp
-    src/services/TaskService.cpp
     src/ui/MainWindow.cpp
 )
 
+
+target_include_directories(TaskCore PUBLIC include)
 target_include_directories(TaskManager PRIVATE include)
+target_link_libraries(TaskManager PRIVATE TaskCore)
 
 # Link Qt libraries
 target_link_libraries(TaskManager
     PRIVATE
     Qt6::Widgets
 )
+
+option(BUILD_TESTING "Build the tests" ON)
+if (BUILD_TESTING)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
