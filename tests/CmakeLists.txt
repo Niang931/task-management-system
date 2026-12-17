@@ -12,6 +12,7 @@ FetchContent_MakeAvailable(googletest)
 
 add_executable(task_tests
     TaskTest.cpp
+    TaskServiceTest.cpp
     )
 
 # target_include_directories(task_tests PRIVATE include)

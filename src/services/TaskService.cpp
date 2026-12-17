@@ -51,6 +51,9 @@ void TaskService::UpdateTask(
         it->setPriority(priority);
         it->setDueDate(dueDate);    
     }
+    else {
+        throw std::runtime_error("Task with ID " + std::to_string(id) + " not found.");
+    }
 };
 
 void TaskService::completeTask(int id) {
@@ -58,13 +61,19 @@ void TaskService::completeTask(int id) {
     if (it) {
         it->MarkAsCompleted();
     }
+    else {
+        throw std::runtime_error("Task with ID " + std::to_string(id) + " not found.");
+    }
 };
 
 void TaskService::markTaskPending(int id) {
     auto it = getTaskById(id);
     if (it) {
         it->MarkPending();
-    };
+    }
+    else {
+        throw std::runtime_error("Task with ID " + std::to_string(id) + " not found.");
+    }
 };
 
 void TaskService::deleteTask(int id) {
@@ -74,7 +83,10 @@ void TaskService::deleteTask(int id) {
     );
     if (it != tasks.end()) {
         tasks.erase(it);
-    };
+    }
+    else {
+        throw std::runtime_error("Task with ID " + std::to_string(id) + " not found.");
+    }
 };
 
 vector<Task> TaskService::searchTasks(const string& keyword) const {
